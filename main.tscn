@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://collidersim_main"]
+
+[ext_resource type="Texture2D" uid="uid://5s8n4uwcdxps" path="res://icon.svg" id="1_icon"]
+[ext_resource type="Script" path="res://player.gd" id="2_player"]
+[ext_resource type="Script" path="res://mob_manager.gd" id="3_mm"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_mob"]
+size = Vector2(1, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_mob"]
+transform_format = 1
+mesh = SubResource("QuadMesh_mob")
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" type="Node2D" parent="."]
+script = ExtResource("2_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("1_icon")
+scale = Vector2(0.4, 0.4)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+
+[node name="MobManager" type="Node2D" parent="."]
+script = ExtResource("3_mm")
+player_path = NodePath("../Player")
+counter_label_path = NodePath("../UI/CounterLabel")
+
+[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="MobManager"]
+texture = ExtResource("1_icon")
+multimesh = SubResource("MultiMesh_mob")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="CounterLabel" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 52.0
+grow_horizontal = 0
+text = "Mobs: 0"
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
